@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小5えいごマスター | まいにちフレーズ＆英単語500</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 80px;
+  }
+  header {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #fff;
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+  }
+  .sound-toggle {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .nav-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 0;
+    z-index: 100;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 0.72rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 4px 8px;
+    font-family: inherit;
+  }
+  .nav-btn .icon { font-size: 1.25rem; }
+  .nav-btn.active { color: var(--primary); font-weight: bold; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--border);
+  }
+  .hero-phrase {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 2px solid #f59e0b;
+    text-align: center;
+  }
+  .hero-phrase .en { font-size: 1.6rem; font-weight: bold; color: #92400e; margin: 8px 0; }
+  .hero-phrase .ja { font-size: 1.05rem; font-weight: bold; margin-bottom: 6px; }
+  .hero-phrase .memo { font-size: 0.85rem; color: #78350f; background: rgba(255,255,255,0.6); padding: 6px 10px; border-radius: 8px; display: inline-block; }
+  .progress-wrap {
+    margin-top: 10px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  .progress-bar {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--success);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn-sub { background: #e2e8f0; color: var(--text); }
+  .btn-sub:hover { background: #cbd5e1; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  select, input[type="text"] {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: #fff;
+  }
+  .flashcard {
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 18px;
+    padding: 28px 18px;
+    text-align: center;
+    cursor: pointer;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.15s;
+    user-select: none;
+  }
+  .flashcard:active { transform: scale(0.98); }
+  .flashcard .badge {
+    font-size: 0.75rem;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: bold;
+  }
+  .flashcard .main-text { font-size: 1.9rem; font-weight: bold; color: var(--primary-dark); }
+  .flashcard .sub-text { font-size: 1rem; color: var(--text); }
+  .flashcard .hint { font-size: 0.82rem; color: var(--muted); }
+  .card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .check-pill {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .check-pill.on-learned { background: #d1fae5; border-color: var(--success); color: #065f46; }
+  .check-pill.on-spoken { background: #fef3c7; border-color: var(--accent); color: #92400e; }
+  .quiz-options {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .quiz-opt {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .quiz-opt.correct { background: #d1fae5; border-color: var(--success); color: #065f46; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+  .list-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .list-table th, .list-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 8px 6px;
+    text-align: left;
+  }
+  .list-table th { background: #f1f5f9; font-size: 0.82rem; }
+  .tap-word {
+    color: var(--primary-dark);
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline dotted;
+  }
+  .cert-box {
+    border: 6px double #d97706;
+    background: #fffbeb;
+    border-radius: 14px;
+    padding: 24px 18px;
+    text-align: center;
+  }
+  .cert-box h2 { color: #b45309; margin-top: 0; font-size: 1.4rem; letter-spacing: 0.1em; }
+  .cert-name { font-size: 1.35rem; font-weight: bold; border-bottom: 2px solid #b45309; display: inline-block; min-width: 160px; margin: 8px 0; padding: 0 8px; }
+  .badge-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  .award-badge {
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    background: #e2e8f0;
+    color: #64748b;
+  }
+  .award-badge.unlocked {
+    background: linear-gradient(135deg, #fde68a, #fbbf24);
+    color: #78350f;
+    box-shadow: 0 2px 6px rgba(245,158,11,0.3);
+  }
+  ruby rt { font-size: 0.65em; color: var(--muted); }
+  .sub-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .sub-tab {
+    background: #e2e8f0;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .sub-tab.active { background: var(--primary); color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><ruby>小5<rt>しょうご</rt></ruby>えいごマスター</h1>
+  <button id="soundToggle" class="sound-toggle" onclick="toggleSound()">🔊 おと：ON</button>
+</header>
+
+<div class="container">
+  <!-- HOME -->
+  <section id="sec-home" class="section active">
+    <div class="card hero-phrase">
+      <div style="font-size:0.85rem; font-weight:bold; color:#b45309;" id="todayDateLabel">きょうの1フレーズ</div>
+      <div class="en" id="todayPhraseEn">Today is a good day!</div>
+      <div class="ja" id="todayPhraseJa">きょうはついてる！</div>
+      <div class="memo" id="todayPhraseMemo">「ヤッター！」は "Yippee!" というよ。</div>
+      <div style="margin-top:10px; display:flex; justify-content:center; gap:8px;">
+        <button class="btn btn-sm" onclick="speakToday()">🔊 きいてみる</button>
+        <button class="btn btn-sm btn-sub" onclick="randomToday()">🔀 ほかのフレーズ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px 0; font-size:1.05rem;">📊 がくしゅうのきろく</h2>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>まいにちフレーズ（<ruby>全<rt>ぜん</rt></ruby>31にち）</span><span id="progPhraseText">0 / 31</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progPhraseBar"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span><ruby>英単語<rt>えいたんご</rt></ruby>（おぼえた！）</span><span id="progWordText">0 / 0</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progWordBar" style="background:#3b82f6;"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span><ruby>英単語<rt>えいたんご</rt></ruby>（はなせた！）</span><span id="progSpokenText">0 / 0</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progSpokenBar" style="background:#f59e0b;"></div></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <button class="btn" onclick="switchTab('phrases')">📅 31にちフレーズ</button>
+      <button class="btn btn-success" onclick="switchTab('words')">📘 <ruby>英単語<rt>えいたんご</rt></ruby>500</button>
+      <button class="btn btn-accent" onclick="switchTab('quiz')">🎯 4<ruby>択<rt>たく</rt></ruby>クイズ</button>
+      <button class="btn btn-sub" onclick="switchTab('basics')">🗓 <ruby>月<rt>つき</rt></ruby>・<ruby>曜日<rt>ようび</rt></ruby>・<ruby>数<rt>かず</rt></ruby></button>
+    </div>
+  </section>
+
+  <!-- PHRASES -->
+  <section id="sec-phrases" class="section">
+    <div class="card">
+      <h2 style="margin:0 0 8px 0; font-size:1.1rem;">📅 まいにちフレーズ（8<ruby>月<rt>がつ</rt></ruby>1<ruby>日<rt>にち</rt></ruby>〜31<ruby>日<rt>にち</rt></ruby>）</h2>
+      <div id="phraseList"></div>
+    </div>
+  </section>
+
+  <!-- WORDS -->
+  <section id="sec-words" class="section">
+    <div class="card">
+      <div class="filter-bar">
+        <select id="catSelect" onchange="resetCardIndex()"></select>
+        <select id="filterSelect" onchange="resetCardIndex()">
+          <option value="all">すべて表示</option>
+          <option value="unlearned">まだおぼえていない</option>
+          <option value="learned">おぼえた！</option>
+          <option value="spoken">はなせた！</option>
+        </select>
+        <span id="cardCounter" style="font-size:0.85rem; color:var(--muted); margin-left:auto;">0 / 0</span>
+      </div>
+
+      <div id="flashcardBox" class="flashcard" onclick="flipCard()">
+        <span class="badge" id="fcCat">カテゴリー</span>
+        <div class="main-text" id="fcMain">apple</div>
+        <div class="sub-text" id="fcSub" style="display:none;">リンゴ</div>
+        <div class="hint" id="fcHint">タップするとこたえがでるよ</div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-sub btn-sm" onclick="prevCard()">⬅ まえ</button>
+        <button class="btn btn-sm" onclick="speakCard()">🔊 発音（はつおん）</button>
+        <button class="btn btn-sub btn-sm" onclick="nextCard()">つぎ ➡</button>
+      </div>
+      <div class="card-actions">
+        <button id="btnLearned" class="check-pill" onclick="toggleWordStatus('learned')">☐ おぼえた！</button>
+        <button id="btnSpoken" class="check-pill" onclick="toggleWordStatus('spoken')">☐ はなせた！</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px 0; font-size:0.95rem;">📝 このカテゴリーの<ruby>単語<rt>たんご</rt></ruby>いちらん（タップで発音）</h3>
+      <div id="wordTableWrap" style="max-height:320px; overflow-y:auto;"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="sec-quiz" class="section">
+    <div class="card" id="quizSetup">
+      <h2 style="margin:0 0 10px 0; font-size:1.1rem;">🎯 4<ruby>択<rt>たく</rt></ruby>クイズ（10もん）</h2>
+      <div style="display:grid; gap:10px;">
+        <div>
+          <label style="font-size:0.85rem; font-weight:bold;">カテゴリー：</label><br>
+          <select id="quizCat" style="width:100%; margin-top:4px;"></select>
+        </div>
+        <div>
+          <label style="font-size:0.85rem; font-weight:bold;">もんだいのタイプ：</label><br>
+          <select id="quizMode" style="width:100%; margin-top:4px;">
+            <option value="en2ja">えいご → にほんご</option>
+            <option value="ja2en">にほんご → えいご</option>
+            <option value="audio">おと（リスニング） → にほんご</option>
+          </select>
+        </div>
+        <button class="btn btn-accent" onclick="startQuiz()">スタート！</button>
+      </div>
+    </div>
+
+    <div class="card" id="quizPlay" style="display:none;">
+      <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:bold; color:var(--muted);">
+        <span id="qProgress">1 / 10</span>
+        <span id="qScore">せいかい：0</span>
+      </div>
+      <div style="text-align:center; padding:18px 8px;">
+        <div id="qPrompt" style="font-size:1.6rem; font-weight:bold; color:var(--primary-dark);">apple</div>
+        <button id="qAudioBtn" class="btn btn-sm" style="margin-top:10px;" onclick="speakQuiz()">🔊 おとをきく</button>
+      </div>
+      <div id="qOptions" class="quiz-options"></div>
+      <div id="qFeedback" style="margin-top:12px; font-weight:bold; text-align:center;"></div>
+      <div style="text-align:center; margin-top:12px;">
+        <button id="qNextBtn" class="btn" style="display:none;" onclick="nextQuestion()">つぎのもんだいへ</button>
+      </div>
+    </div>
+
+    <div class="card" id="quizResult" style="display:none; text-align:center;">
+      <h2 id="resTitle" style="color:var(--primary-dark);">おつかれさま！</h2>
+      <div id="resScore" style="font-size:2rem; font-weight:bold; margin:10px 0;">8 / 10</div>
+      <button class="btn btn-accent" onclick="startQuiz()">もう1かいチャレンジ！</button>
+      <button class="btn btn-sub" onclick="backToQuizSetup()">せっていにもどる</button>
+    </div>
+  </section>
+
+  <!-- BASICS -->
+  <section id="sec-basics" class="section">
+    <div class="card">
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="showBasicTab('months', this)">12か月</button>
+        <button class="sub-tab" onclick="showBasicTab('days', this)">ようび</button>
+        <button class="sub-tab" onclick="showBasicTab('numbers', this)">すうじ</button>
+        <button class="sub-tab" onclick="showBasicTab('useful', this)">かいわフレーズ</button>
+      </div>
+      <div id="basicContent"></div>
+    </div>
+  </section>
+
+  <!-- AWARD -->
+  <section id="sec-award" class="section">
+    <div class="card">
+      <div class="cert-box">
+        <h2>ひょうしょう状</h2>
+        <div style="margin:6px 0;">
+          <input type="text" id="userNameInput" placeholder="なまえをかいてね" style="text-align:center; width:200px;" oninput="saveUserName()">
+        </div>
+        <div class="cert-name" id="certNameDisplay">きみ</div>
+        <p style="font-size:0.95rem;">あなたは えいごの がくしゅうを よくがんばりました。<br>これからも たくさんのことに チャレンジしてください。</p>
+        <div style="font-size:0.85rem; color:#92400e;" id="certStats"></div>
+      </div>
+
+      <h3 style="margin:18px 0 8px 0; font-size:1rem; text-align:center;">🏅 バッジコレクション</h3>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav-tabs">
+  <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="icon">🏠</span>ホーム</button>
+  <button class="nav-btn" data-tab="phrases" onclick="switchTab('phrases')"><span class="icon">📅</span>フレーズ</button>
+  <button class="nav-btn" data-tab="words" onclick="switchTab('words')"><span class="icon">📘</span>たんご</button>
+  <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')"><span class="icon">🎯</span>クイズ</button>
+  <button class="nav-btn" data-tab="basics" onclick="switchTab('basics')"><span class="icon">🗓</span>きほん</button>
+  <button class="nav-btn" data-tab="award" onclick="switchTab('award')"><span class="icon">🏆</span>しょうじょう</button>
+</nav>
+
+<script>
+// 1. まいにちフレーズ（全31日）
+const PHRASES = [
+  {d:"8/1", w:"Saturday", ord:"1st", en:"Today is a good day!", ja:"きょうはついてる！", memo:"「ヤッター！」は \"Yippee!\" というよ。"},
+  {d:"8/2", w:"Sunday", ord:"2nd", en:"Long time no see!", ja:"ひさしぶり！", memo:"「かぞく」は \"family\" というよ。"},
+  {d:"8/3", w:"Monday", ord:"3rd", en:"Let's swim!", ja:"およごう！", memo:"「ひらおよぎ」は \"breaststroke\" というよ。"},
+  {d:"8/4", w:"Tuesday", ord:"4th", en:"I'll try.", ja:"やってみるよ。", memo:"「金魚すくい」は \"goldfish scooping\" というよ。"},
+  {d:"8/5", w:"Wednesday", ord:"5th", en:"Look!", ja:"見て！", memo:"「セミ」は \"cicada\" というよ。"},
+  {d:"8/6", w:"Thursday", ord:"6th", en:"I'm full.", ja:"おなかいっぱい。", memo:"「たべほうだい」は \"all-you-can-eat\" というよ。"},
+  {d:"8/7", w:"Friday", ord:"7th", en:"I got a sunburn.", ja:"日やけをした。", memo:"「日やけどめ」は \"sunscreen\" というよ。"},
+  {d:"8/8", w:"Saturday", ord:"8th", en:"Way to go!", ja:"そのちょうし！", memo:"「しあい」は \"game\" というよ。"},
+  {d:"8/9", w:"Sunday", ord:"9th", en:"Let me see...", ja:"そうだなあ…。", memo:"「かんがえちゅう。」は \"I'm thinking.\""},
+  {d:"8/10", w:"Monday", ord:"10th", en:"Ouch!", ja:"イテテッ！", memo:"「クラゲ」は \"jellyfish\" というよ。"},
+  {d:"8/11", w:"Tuesday", ord:"11th", en:"I feel great!", ja:"きぶんサイコー！", memo:"「富士山」は \"Mt. Fuji\" というよ。"},
+  {d:"8/12", w:"Wednesday", ord:"12th", en:"I'll get up early!", ja:"早おきするぞ！", memo:"「早おきの人」は \"early bird\" というよ。"},
+  {d:"8/13", w:"Thursday", ord:"13th", en:"I give up.", ja:"こうさん。", memo:"「七ならべ」は \"seven-up\" というよ。"},
+  {d:"8/14", w:"Friday", ord:"14th", en:"I can't move.", ja:"うごけなーい。", memo:"「つかれた」は \"tired\" というよ。"},
+  {d:"8/15", w:"Saturday", ord:"15th", en:"Time flies.", ja:"あっというま。", memo:"「かなしいな。」は \"I'm sad.\""},
+  {d:"8/16", w:"Sunday", ord:"16th", en:"I love it!", ja:"気に入ったよ！", memo:"「おみやげ」は \"souvenir\" というよ。"},
+  {d:"8/17", w:"Monday", ord:"17th", en:"What's for dinner?", ja:"ばんごはんは、なに？", memo:"「おなかがすいた」は \"hungry\" というよ。"},
+  {d:"8/18", w:"Tuesday", ord:"18th", en:"Have a nice trip!", ja:"いいたびを！", memo:"「くうこう」は \"airport\" というよ。"},
+  {d:"8/19", w:"Wednesday", ord:"19th", en:"Can I take a shower?", ja:"シャワーあびていい？", memo:"「あせ」は \"sweat\" というよ。"},
+  {d:"8/20", w:"Thursday", ord:"20th", en:"I'll be good.", ja:"いい子にしてるよ。", memo:"「いえにいる」は \"stay home\" というよ。"},
+  {d:"8/21", w:"Friday", ord:"21st", en:"Don't say that!", ja:"そんなこといわないで！", memo:"「ひつじ」は \"sheep\"。フレディは \"alpaca\"！"},
+  {d:"8/22", w:"Saturday", ord:"22nd", en:"I'm ready.", ja:"じゅんびできたよ。", memo:"「じゅんびできた？」は \"Are you ready?\""},
+  {d:"8/23", w:"Sunday", ord:"23rd", en:"I'm so thirsty.", ja:"のどがカラカラ。", memo:"「なにかのもう！」は \"Let's have a drink!\""},
+  {d:"8/24", w:"Monday", ord:"24th", en:"I'll miss you.", ja:"さびしいな。", memo:"「すぐもどってきて。」は \"Come back soon.\""},
+  {d:"8/25", w:"Tuesday", ord:"25th", en:"Wait for me.", ja:"ちょっとまって。", memo:"「いそいで。」は \"Hurry up.\""},
+  {d:"8/26", w:"Wednesday", ord:"26th", en:"It's mine.", ja:"ぼくのだよ。", memo:"「きみのだよ。」は \"It's yours.\""},
+  {d:"8/27", w:"Thursday", ord:"27th", en:"I have an idea!", ja:"いいことかんがえた！", memo:"「きみってすごい！」は \"You're a genius!\""},
+  {d:"8/28", w:"Friday", ord:"28th", en:"Can I play with you?", ja:"いっしょにあそんでいい？", memo:"「あそぼう！」は \"Let's play!\""},
+  {d:"8/29", w:"Saturday", ord:"29th", en:"Take care!", ja:"おだいじに！", memo:"「くしゃみ」は \"sneeze\" というよ。"},
+  {d:"8/30", w:"Sunday", ord:"30th", en:"Let's listen quietly.", ja:"しずかにきこう。", memo:"「コオロギ」は \"cricket\" というよ。"},
+  {d:"8/31", w:"Monday", ord:"31st", en:"I had a good summer.", ja:"たのしい夏だったな。", memo:"「新がっき」は \"new semester\" というよ。"}
+];
+
+// 2. 英単語500（カテゴリー別）
+const RAW_WORDS = {
+  "学校生活": [
+    ["colored pencil","色えんぴつ"],["crayon","クレヨン"],["eraser","消しゴム"],["glue","のり"],["notebook","ノート"],["pen","ペン"],["pencil","えんぴつ"],["pencil case","ふでばこ"],["ruler","じょうぎ"],["scissors","はさみ"],["stapler","ホッチキス"],
+    ["arts and crafts","図画工作"],["English","英語"],["Japanese","国語"],["math","算数"],["music","音楽"],["P.E.","体育"],["science","理科"],["social studies","社会"],["subject","教科"],
+    ["blackboard","黒板"],["book","本"],["computer","コンピュータ"],["dictionary","じしょ"],["homework","宿題"],["textbook","教科書"],
+    ["classroom","教室"],["gym","体育館"],["library","図書館"],["music room","音楽室"],["nurse's office","ほけんしつ"],["playground","運動場"],["swimming pool","プール"],
+    ["drum","ドラム"],["guitar","ギター"],["harmonica","ハーモニカ"],["piano","ピアノ"],["recorder","リコーダー"],["violin","バイオリン"],
+    ["badminton","バドミントン"],["baseball","野球"],["basketball","バスケットボール"],["dodge ball","ドッジボール"],["ping-pong","たっきゅう"],["soccer","サッカー"],["swimming","水泳"],["tennis","テニス"],["volleyball","バレーボール"]
+  ],
+  "家庭生活": [
+    ["bed","ベッド"],["camera","カメラ"],["chair","いす"],["clock","時計"],["newspaper","新聞"],["picture","絵・写真"],["sofa","ソファー"],["telephone","電話"],["TV","テレビ"],["vacuum cleaner","そうじき"],
+    ["ball","ボール"],["doll","人形"],["puzzle","パズル"],["toy car","おもちゃの車"],["video game","テレビゲーム"],
+    ["cup","カップ"],["dish","さら"],["fork","フォーク"],["frying pan","フライパン"],["glass","グラス"],["knife","ナイフ"],["refrigerator","れいぞうこ"],["spoon","スプーン"],["table","テーブル"],["trash can","ごみばこ"],
+    ["comb","くし"],["soap","せっけん"],["toothbrush","歯ブラシ"],["toothpaste","ねり歯みがき"],["towel","タオル"],["washing machine","せんたくき"],
+    ["backpack","リュックサック"],["bag","バッグ"],["cap","ぼうし（ふちなし）"],["dress","ドレス"],["glasses","めがね"],["hat","ぼうし（ふちあり）"],["jeans","ジーンズ"],["pajamas","パジャマ"],["pants","ズボン"],["raincoat","レインコート"],["shirt","シャツ"],["shoes","くつ"],["skirt","スカート"],["socks","ソックス"],["sweater","セーター"],["swimsuit","水着"],["T-shirt","Tシャツ"],["umbrella","かさ"],
+    ["bathroom","トイレ・よくしつ"],["bedroom","しんしつ"],["door","ドア"],["floor","ゆか"],["house","家"],["kitchen","キッチン"],["living room","リビングルーム"],["dining room","ダイニングルーム"],["room","部屋"],["wall","かべ"],["window","まど"]
+  ],
+  "食べ物": [
+    ["bread","パン"],["curry and rice","カレーライス"],["French fries","フライドポテト"],["fried chicken","フライドチキン"],["hamburger","ハンバーガー"],["hot dog","ホットドッグ"],["noodles","めん"],["omelet","オムレツ"],["pizza","ピザ"],["rice","ごはん"],["salad","サラダ"],["sandwich","サンドイッチ"],["soup","スープ"],["spaghetti","スパゲッティ"],["steak","ステーキ"],
+    ["coffee","コーヒー"],["juice","ジュース"],["milk","ぎゅうにゅう"],["tea","茶"],["water","水"],
+    ["cake","ケーキ"],["candy","キャンディー"],["chocolate","チョコレート"],["cookie","クッキー"],["donut","ドーナツ"],["ice cream","アイスクリーム"],["potato chips","ポテトチップス"],
+    ["apple","リンゴ"],["banana","バナナ"],["cherry","サクランボ"],["grapefruit","グレープフルーツ"],["grapes","ブドウ"],["melon","メロン"],["orange","オレンジ"],["peach","モモ"],["pear","洋ナシ"],["strawberry","イチゴ"],["watermelon","スイカ"],
+    ["carrot","ニンジン"],["corn","トウモロコシ"],["cucumber","キュウリ"],["eggplant","ナス"],["green pepper","ピーマン"],["lettuce","レタス"],["mushroom","キノコ"],["onion","タマネギ"],["potato","ジャガイモ"],["pumpkin","カボチャ"],["spinach","ホウレンソウ"],["tomato","トマト"],["vegetable","やさい"],
+    ["butter","バター"],["jam","ジャム"],["ketchup","ケチャップ"],["pepper","こしょう"],["salt","しお"],["soy sauce","しょうゆ"],["sugar","さとう"],
+    ["beef","牛肉"],["cheese","チーズ"],["chicken","トリ肉"],["egg","たまご"],["fish","魚"],["ham","ハム"],["yogurt","ヨーグルト"],["breakfast","朝食"],["lunch","昼食"],["dinner","夕食"]
+  ],
+  "人や体": [
+    ["actor","はいゆう"],["artist","げいじゅつか"],["astronaut","うちゅうひこうし"],["barber","とこや"],["bus driver","バスの運転手"],["cook","コック"],["doctor","医者"],["farmer","農家"],["firefighter","しょうぼうし"],["nurse","かんごし"],["pilot","パイロット"],["police officer","けいさつかん"],["scientist","かがくしゃ"],["singer","歌手"],["soccer player","サッカーせんしゅ"],["teacher","先生"],
+    ["boy","男の子"],["brother","兄・弟"],["family","家族"],["father","父"],["friend","友だち"],["girl","女の子"],["grandfather","そふ"],["grandmother","そぼ"],["mother","母"],["sister","姉・妹"],
+    ["cough","せき"],["fever","ねつ"],["headache","ずつう"],["medicine","くすり"],["sneeze","くしゃみ"],["stomachache","ふくつう"],["toothache","はいた"],
+    ["arm","うで"],["cheek","ほお"],["ear","耳"],["eye","め"],["eyebrow","まゆ毛"],["face","顔"],["finger","指"],["foot","足"],["hair","かみの毛"],["hand","手"],["head","頭"],["knee","ひざ"],["leg","あし"],["mouth","くち"],["nail","つめ"],["neck","首"],["nose","はな"],["shoulder","かた"],["tooth","歯"],["toe","足の指"]
+  ],
+  "まち・乗り物": [
+    ["airport","空港"],["aquarium","水族館"],["bakery","パン屋"],["bookstore","本屋"],["bus stop","バスてい"],["department store","デパート"],["drugstore","薬屋"],["fire station","しょうぼうしょ"],["gas station","ガソリンスタンド"],["hospital","病院"],["hotel","ホテル"],["kindergarten","ようちえん"],["museum","はくぶつかん"],["park","公園"],["police station","けいさつしょ"],["post office","ゆうびんきょく"],["restaurant","レストラン"],["school","学校"],["station","駅"],["supermarket","スーパーマーケット"],["traffic light","しんごう"],["zoo","動物園"],
+    ["airplane","ひこうき"],["ambulance","きゅうきゅうしゃ"],["bike","自転車"],["bus","バス"],["car","車"],["fire engine","しょうぼうしゃ"],["helicopter","ヘリコプター"],["police car","パトカー"],["ship","ふね"],["subway","地下鉄"],["taxi","タクシー"],["train","電車"],["truck","トラック"],
+    ["east","東"],["west","西"],["north","北"],["south","南"],["left","左"],["right","右"]
+  ],
+  "自然": [
+    ["bear","クマ"],["cat","ネコ"],["cow","牛"],["dog","いぬ"],["dolphin","イルカ"],["elephant","ゾウ"],["frog","カエル"],["giraffe","キリン"],["hamster","ハムスター"],["hippopotamus","カバ"],["horse","馬"],["lion","ライオン"],["monkey","サル"],["mouse","ネズミ"],["octopus","タコ"],["panda","パンダ"],["pig","ブタ"],["rabbit","ウサギ"],["shark","サメ"],["sheep","ヒツジ"],["snake","ヘビ"],["squirrel","リス"],["tiger","トラ"],["turtle","カメ"],["whale","クジラ"],["zebra","シマウマ"],
+    ["ant","アリ"],["bee","ミツバチ"],["beetle","カブトムシ等"],["butterfly","チョウ"],["dragonfly","トンボ"],["grasshopper","バッタ"],["ladybug","テントウムシ"],["mantis","カマキリ"],
+    ["fire","火"],["flower","花"],["moon","月"],["mountain","やま"],["rain","あめ"],["river","川"],["sea","海"],["sky","空"],["snow","ゆき"],["star","星"],["sun","太陽"],["wind","風"]
+  ],
+  "色・形・時": [
+    ["black","黒"],["blue","あお"],["brown","茶色"],["gray","はいいろ"],["green","緑"],["pink","ピンク"],["purple","むらさき"],["red","赤"],["white","白"],["yellow","黄"],
+    ["circle","丸"],["diamond","ひしがた"],["heart","ハート"],["square","四角"],["triangle","三角"],
+    ["minute","分"],["hour","1時間"],["day","日・1日"],["month","月・ひと月"],["week","週"],["year","年"],["morning","朝・午前"],["afternoon","午後"],["evening","夕方・ばん"],["night","夜"],["yesterday","きのう"],["today","今日"],["tomorrow","明日"],["every day","毎日"],["summer vacation","夏休み"],
+    ["spring","春"],["summer","夏"],["fall","秋"],["winter","冬"]
+  ],
+  "様子や気持ち": [
+    ["bad","悪い"],["good","よい"],["big","大きい"],["small","小さい"],["difficult","むずかしい"],["easy","かんたんな"],["different","ちがった"],["same","同じ"],["fast","速い"],["slow","おそい"],["soft","やわらかい"],["hard","かたい"],["high","高い"],["low","ひくい"],["long","長い"],["short","短い"],["old","年とった・古い"],["young","わかい"],["strong","強い"],["weak","弱い"],["thick","あつい"],["thin","うすい"],
+    ["cold","寒い"],["hot","暑い"],["cool","すずしい"],["warm","あたたかい"],["cloudy","くもりの"],["snowy","雪のふる"],["sunny","晴れた"],["rainy","雨ふりの"],["windy","風の強い"],
+    ["beautiful","美しい"],["best","もっともよい"],["busy","いそがしい"],["cute","かわいい"],["delicious","おいしい"],["famous","有名な"],["favorite","お気に入りの"],["fine","元気な"],["full","いっぱいの"],["fun","楽しい"],["funny","おかしい"],["great","すごい"],["interesting","おもしろい"],["kind","親切な"],["late","おくれた"],["many","たくさんの"],["new","新しい"],["nice","すてきな"],["popular","人気のある"],["pretty","きれいな"],["shy","はずかしがる"],["sick","病気の"],["sour","すっぱい"],["sweet","あまい"],["tall","せが高い"],["wonderful","すばらしい"],["wrong","まちがった"],
+    ["angry","おこった"],["glad","うれしい"],["happy","幸福な"],["hungry","おなかがすいた"],["sad","悲しい"],["scared","こわがった"],["sleepy","ねむい"],["surprised","おどろいた"],["thirsty","のどがかわいた"],["tired","つかれた"]
+  ],
+  "動作": [
+    ["get up","起きる"],["wash","あらう"],["get dressed","服を着る"],["drink","飲む"],["brush","みがく"],["eat","食べる"],["go","行く"],["do","する"],["leave home","家を出る"],["play","遊ぶ"],["study","勉強する"],["get home","家に帰る"],["watch","見る"],["take a bath","おふろに入る"],["go to bed","ねる"],
+    ["answer","答える"],["ask","たずねる"],["buy","買う"],["call","電話する"],["catch","つかむ"],["clean","きれいにする"],["close","しめる"],["come","来る"],["cook","りょうりする"],["cut","切る"],["dance","おどる"],["draw","かく（絵など）"],["enjoy","楽しむ"],["find","見つける"],["finish","終える"],["get","手に入れる"],["give","あたえる"],["have","持っている"],["hear","聞こえる"],["help","助ける"],["jump","とぶ"],["kick","ける"],["know","知っている"],["learn","習う"],["like","すきである"],["listen","聞く"],["live","住んでいる"],["look","見る"],["love","大すきである"],["make","作る"],["meet","会う"],["need","ひつようとする"],["open","開く"],["pull","引っぱる"],["push","おす"],["put","おく"],["read","読む"],["ride","乗る"],["run","走る"],["say","言う"],["see","見る"],["send","送る"],["show","見せる"],["sing","歌う"],["sit","すわる"],["speak","話す"],["stand","立つ"],["start","始める"],["stay","とまる"],["stop","止まる"],["swim","泳ぐ"],["talk","話をする"],["teach","教える"],["tell","話す（伝える）"],["touch","さわる"],["try","ためす"],["turn off","消す"],["turn on","つける"],["use","使う"],["visit","ほうもんする"],["wait","待つ"],["walk","歩く"],["want","ほしい"],["work","はたらく"],["write","書く"]
+  ]
+};
+
+const WORDS = [];
+Object.keys(RAW_WORDS).forEach(cat => {
+  RAW_WORDS[cat].forEach(([en, ja]) => {
+    WORDS.push({ id: `${cat}:${en}`, cat, en, ja });
+  });
+});
+
+// 状態保存
+const STORE_KEY = "g5_english_master_v1";
+let state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+if (!state.phrases) state.phrases = {};
+if (!state.learned) state.learned = {};
+if (!state.spoken) state.spoken = {};
+if (!state.name) state.name = "";
+if (state.sound === undefined) state.sound = true;
+if (!state.quizCount) state.quizCount = 0;
+
+function saveState() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  updateProgress();
+}
+
+// 音声・効果音
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById("soundToggle").textContent = state.sound ? "🔊 おと：ON" : "🔇 おと：OFF";
+  saveState();
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+function beep(type) {
+  if (!state.sound) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    if (type === "ok") {
+      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+      osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+      osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+      osc.start(); osc.stop(ctx.currentTime + 0.35);
+    } else {
+      osc.frequency.setValueAtTime(220, ctx.currentTime);
+      osc.frequency.setValueAtTime(180, ctx.currentTime + 0.15);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+      osc.start(); osc.stop(ctx.currentTime + 0.3);
+    }
+  } catch (e) {}
+}
+
+// タブ切り替え
+function switchTab(tab) {
+  document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+  document.getElementById("sec-" + tab).classList.add("active");
+  document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add("active");
+  window.scrollTo(0, 0);
+  if (tab === "award") renderAward();
+}
+
+// 今日のフレーズ
+let currentTodayIdx = 0;
+function renderToday(idx) {
+  const p = PHRASES[idx];
+  document.getElementById("todayDateLabel").textContent = `きょうの1フレーズ（${p.d} ${p.w}）`;
+  document.getElementById("todayPhraseEn").textContent = p.en;
+  document.getElementById("todayPhraseJa").textContent = p.ja;
+  document.getElementById("todayPhraseMemo").textContent = `しっトクメモ：${p.memo}`;
+}
+function speakToday() { speak(PHRASES[currentTodayIdx].en); }
+function randomToday() {
+  currentTodayIdx = Math.floor(Math.random() * PHRASES.length);
+  renderToday(currentTodayIdx);
+}
+
+// 31日フレーズ一覧
+function renderPhrases() {
+  const wrap = document.getElementById("phraseList");
+  wrap.innerHTML = PHRASES.map((p, i) => {
+    const done = !!state.phrases[i];
+    return `
+      <div style="border-bottom:1px solid var(--border); padding:12px 0; display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div>
+          <div style="font-size:0.78rem; color:var(--muted); font-weight:bold;">${p.d}（${p.w} / ${p.ord}）</div>
+          <div class="tap-word" style="font-size:1.15rem;" onclick="speak('${p.en.replace(/'/g,"\\'")}')">🔊 ${p.en}</div>
+          <div style="font-size:0.95rem; font-weight:bold;">${p.ja}</div>
+          <div style="font-size:0.8rem; color:var(--muted);">💡 ${p.memo}</div>
+        </div>
+        <button class="check-pill ${done ? 'on-learned' : ''}" onclick="togglePhrase(${i})">${done ? '☑' : '☐'} おぼえた</button>
+      </div>
+    `;
+  }).join("");
+}
+function togglePhrase(i) {
+  state.phrases[i] = !state.phrases[i];
+  if (state.phrases[i]) beep("ok");
+  saveState();
+  renderPhrases();
+}
+
+// 単語カード
+let filteredWords = [];
+let cardIdx = 0;
+let isFlipped = false;
+
+function initSelects() {
+  const cats = Object.keys(RAW_WORDS);
+  const catSel = document.getElementById("catSelect");
+  const qCatSel = document.getElementById("quizCat");
+  catSel.innerHTML = `<option value="ALL">すべてのカテゴリー（${WORDS.length}語）</option>` + cats.map(c => `<option value="${c}">${c}（${RAW_WORDS[c].length}語）</option>`).join("");
+  qCatSel.innerHTML = catSel.innerHTML;
+}
+
+function getFilteredWords() {
+  const cat = document.getElementById("catSelect").value;
+  const f = document.getElementById("filterSelect").value;
+  return WORDS.filter(w => {
+    if (cat !== "ALL" && w.cat !== cat) return false;
+    if (f === "unlearned" && state.learned[w.id]) return false;
+    if (f === "learned" && !state.learned[w.id]) return false;
+    if (f === "spoken" && !state.spoken[w.id]) return false;
+    return true;
+  });
+}
+
+function resetCardIndex() {
+  cardIdx = 0;
+  isFlipped = false;
+  renderCard();
+  renderWordTable();
+}
+
+function renderCard() {
+  filteredWords = getFilteredWords();
+  const counter = document.getElementById("cardCounter");
+  const box = document.getElementById("flashcardBox");
+  if (filteredWords.length === 0) {
+    counter.textContent = "0 / 0";
+    document.getElementById("fcCat").textContent = "おしらせ";
+    document.getElementById("fcMain").textContent = "あてはまるたんごがないよ！";
+    document.getElementById("fcSub").style.display = "none";
+    document.getElementById("fcHint").textContent = "";
+    return;
+  }
+  if (cardIdx >= filteredWords.length) cardIdx = 0;
+  if (cardIdx < 0) cardIdx = filteredWords.length - 1;
+  const w = filteredWords[cardIdx];
+  counter.textContent = `${cardIdx + 1} / ${filteredWords.length}`;
+  document.getElementById("fcCat").textContent = w.cat;
+  document.getElementById("fcMain").textContent = w.en;
+  document.getElementById("fcSub").textContent = w.ja;
+  document.getElementById("fcSub").style.display = isFlipped ? "block" : "none";
+  document.getElementById("fcHint").textContent = isFlipped ? "もういちどタップでかくす" : "タップするとこたえがでるよ";
+
+  const lBtn = document.getElementById("btnLearned");
+  const sBtn = document.getElementById("btnSpoken");
+  lBtn.className = "check-pill " + (state.learned[w.id] ? "on-learned" : "");
+  lBtn.textContent = (state.learned[w.id] ? "☑ " : "☐ ") + "おぼえた！";
+  sBtn.className = "check-pill " + (state.spoken[w.id] ? "on-spoken" : "");
+  sBtn.textContent = (state.spoken[w.id] ? "☑ " : "☐ ") + "はなせた！";
+}
+function flipCard() {
+  isFlipped = !isFlipped;
+  renderCard();
+}
+function prevCard() { cardIdx--; isFlipped = false; renderCard(); }
+function nextCard() { cardIdx++; isFlipped = false; renderCard(); }
+function speakCard() {
+  if (filteredWords.length > 0) speak(filteredWords[cardIdx].en);
+}
+function toggleWordStatus(type) {
+  if (filteredWords.length === 0) return;
+  const w = filteredWords[cardIdx];
+  state[type][w.id] = !state[type][w.id];
+  if (state[type][w.id]) beep("ok");
+  saveState();
+  renderCard();
+  renderWordTable();
+}
+
+function renderWordTable() {
+  const list = getFilteredWords();
+  const wrap = document.getElementById("wordTableWrap");
+  wrap.innerHTML = `<table class="list-table"><thead><tr><th>えいご</th><th>いみ</th><th>おぼえた</th></tr></thead><tbody>` +
+    list.map(w => `<tr>
+      <td><span class="tap-word" onclick="speak('${w.en.replace(/'/g,"\\'")}')">🔊 ${w.en}</span></td>
+      <td>${w.ja}</td>
+      <td>${state.learned[w.id] ? "✅" : "—"}</td>
+    </tr>`).join("") + `</tbody></table>`;
+}
+
+// 4択クイズ
+let quizItems = [];
+let qIndex = 0;
+let qScoreVal = 0;
+let qModeVal = "en2ja";
+
+function startQuiz() {
+  const cat = document.getElementById("quizCat").value;
+  qModeVal = document.getElementById("quizMode").value;
+  const pool = cat === "ALL" ? [...WORDS] : WORDS.filter(w => w.cat === cat);
+  pool.sort(() => Math.random() - 0.5);
+  quizItems = pool.slice(0, Math.min(10, pool.length));
+  qIndex = 0;
+  qScoreVal = 0;
+  document.getElementById("quizSetup").style.display = "none";
+  document.getElementById("quizResult").style.display = "none";
+  document.getElementById("quizPlay").style.display = "block";
+  showQuestion();
+}
+function backToQuizSetup() {
+  document.getElementById("quizSetup").style.display = "block";
+  document.getElementById("quizPlay").style.display = "none";
+  document.getElementById("quizResult").style.display = "none";
+}
+function showQuestion() {
+  const item = quizItems[qIndex];
+  document.getElementById("qProgress").textContent = `${qIndex + 1} / ${quizItems.length}`;
+  document.getElementById("qScore").textContent = `せいかい：${qScoreVal}`;
+  document.getElementById("qFeedback").textContent = "";
+  document.getElementById("qNextBtn").style.display = "none";
+
+  const promptEl = document.getElementById("qPrompt");
+  const audioBtn = document.getElementById("qAudioBtn");
+  if (qModeVal === "en2ja") {
+    promptEl.textContent = item.en;
+    audioBtn.style.display = "inline-flex";
+  } else if (qModeVal === "ja2en") {
+    promptEl.textContent = item.ja;
+    audioBtn.style.display = "none";
+  } else {
+    promptEl.textContent = "🔊 おとをきいてえらぼう！";
+    audioBtn.style.display = "inline-flex";
+    speak(item.en);
+  }
+
+  const others = WORDS.filter(w => w.id !== item.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  const choices = [item, ...others].sort(() => Math.random() - 0.5);
+  const optsWrap = document.getElementById("qOptions");
+  optsWrap.innerHTML = "";
+  choices.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "quiz-opt";
+    btn.textContent = (qModeVal === "ja2en") ? c.en : c.ja;
+    btn.onclick = () => answerQuiz(btn, c.id === item.id, item);
+    optsWrap.appendChild(btn);
+  });
+}
+function speakQuiz() { speak(quizItems[qIndex].en); }
+function answerQuiz(btn, isCorrect, item) {
+  document.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
+  const fb = document.getElementById("qFeedback");
+  if (isCorrect) {
+    btn.classList.add("correct");
+    qScoreVal++;
+    beep("ok");
+    fb.style.color = "var(--success)";
+    fb.textContent = `⭕ せいかい！（${item.en} ＝ ${item.ja}）`;
+    state.learned[item.id] = true;
+    saveState();
+  } else {
+    btn.classList.add("wrong");
+    beep("ng");
+    fb.style.color = "var(--danger)";
+    fb.textContent = `❌ おしい！ こたえ：${item.en} ＝ ${item.ja}`;
+  }
+  document.getElementById("qScore").textContent = `せいかい：${qScoreVal}`;
+  document.getElementById("qNextBtn").style.display = "inline-flex";
+}
+function nextQuestion() {
+  qIndex++;
+  if (qIndex >= quizItems.length) {
+    state.quizCount++;
+    saveState();
+    document.getElementById("quizPlay").style.display = "none";
+    document.getElementById("quizResult").style.display = "block";
+    document.getElementById("resScore").textContent = `${qScoreVal} / ${quizItems.length}`;
+    document.getElementById("resTitle").textContent = qScoreVal === quizItems.length ? "🎉 パーフェクト！すごい！" : "おつかれさま！よくがんばったね！";
+  } else {
+    showQuestion();
+  }
+}
+
+// 基本マスター（月・曜日・数字・会話フレーズ）
+const BASICS = {
+  months: [["January","1月"],["February","2月"],["March","3月"],["April","4月"],["May","5月"],["June","6月"],["July","7月"],["August","8月"],["September","9月"],["October","10月"],["November","11月"],["December","12月"]],
+  days: [["Monday","月曜日"],["Tuesday","火曜日"],["Wednesday","水曜日"],["Thursday","木曜日"],["Friday","金曜日"],["Saturday","土曜日"],["Sunday","日曜日"]],
+  numbers: [["one / first","1 / 1st"],["two / second","2 / 2nd"],["three / third","3 / 3rd"],["four / fourth","4 / 4th"],["five / fifth","5 / 5th"],["six / sixth","6 / 6th"],["seven / seventh","7 / 7th"],["eight / eighth","8 / 8th"],["nine / ninth","9 / 9th"],["ten / tenth","10 / 10th"],["eleven / eleventh","11 / 11th"],["twelve / twelfth","12 / 12th"],["thirteen / thirteenth","13 / 13th"],["twenty / twentieth","20 / 20th"],["thirty / thirtieth","30 / 30th"],["thirty-one / thirty-first","31 / 31st"],["one hundred","100"],["one thousand","1,000"],["one million","1,000,000"]],
+  useful: [["OK!","わかった！"],["Excuse me?","もういちどいいですか？"],["How are you?","元気？"],["I'm fine.","元気だよ。"],["Repeat after me.","まねして言ってみて。"],["It's your turn.","きみの番だよ。"],["One more time, please.","もういちど言って。"],["Please ask me.","先生にしつもんして。"],["Anything else?","他には？"]]
+};
+function showBasicTab(key, btn) {
+  document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const rows = BASICS[key].map(([en, ja]) => `<tr>
+    <td><span class="tap-word" onclick="speak('${en.split('/')[0].trim().replace(/'/g,"\\'")}')">🔊 ${en}</span></td>
+    <td>${ja}</td>
+  </tr>`).join("");
+  document.getElementById("basicContent").innerHTML = `<table class="list-table"><thead><tr><th>えいご（タップで発音）</th><th>いみ</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// 進捗・賞状
+function updateProgress() {
+  const pDone = Object.values(state.phrases).filter(Boolean).length;
+  const wDone = Object.values(state.learned).filter(Boolean).length;
+  const sDone = Object.values(state.spoken).filter(Boolean).length;
+
+  document.getElementById("progPhraseText").textContent = `${pDone} / ${PHRASES.length}`;
+  document.getElementById("progPhraseBar").style.width = `${(pDone / PHRASES.length) * 100}%`;
+
+  document.getElementById("progWordText").textContent = `${wDone} / ${WORDS.length}`;
+  document.getElementById("progWordBar").style.width = `${(wDone / WORDS.length) * 100}%`;
+
+  document.getElementById("progSpokenText").textContent = `${sDone} / ${WORDS.length}`;
+  document.getElementById("progSpokenBar").style.width = `${(sDone / WORDS.length) * 100}%`;
+}
+
+function saveUserName() {
+  state.name = document.getElementById("userNameInput").value;
+  document.getElementById("certNameDisplay").textContent = state.name || "きみ";
+  saveState();
+}
+
+function renderAward() {
+  document.getElementById("userNameInput").value = state.name;
+  document.getElementById("certNameDisplay").textContent = state.name || "きみ";
+  const pDone = Object.values(state.phrases).filter(Boolean).length;
+  const wDone = Object.values(state.learned).filter(Boolean).length;
+  const sDone = Object.values(state.spoken).filter(Boolean).length;
+  document.getElementById("certStats").textContent = `フレーズ：${pDone} / 31 ｜ おぼえたたんご：${wDone} ｜ はなせた：${sDone} ｜ クイズ：${state.quizCount}かい`;
+
+  const badges = [
+    ["🥉 フレーズ10個", pDone >= 10],
+    ["🥇 フレーズ31個コンプ", pDone >= 31],
+    ["🌱 たんご30語", wDone >= 30],
+    ["🌿 たんご100語", wDone >= 100],
+    ["🌳 たんご200語", wDone >= 200],
+    ["👑 全たんご制覇", wDone >= WORDS.length],
+    ["🗣 スピーキング10語", sDone >= 10],
+    ["🎯 クイズ3回チャレンジ", state.quizCount >= 3]
+  ];
+  document.getElementById("badgeGrid").innerHTML = badges.map(([label, ok]) =>
+    `<div class="award-badge ${ok ? 'unlocked' : ''}">${ok ? label : '🔒 ' + label}</div>`
+  ).join("");
+}
+
+// 初期化
+window.onload = () => {
+  document.getElementById("soundToggle").textContent = state.sound ? "🔊 おと：ON" : "🔇 おと：OFF";
+  initSelects();
+  renderToday(0);
+  renderPhrases();
+  resetCardIndex();
+  showBasicTab("months", document.querySelector(".sub-tab"));
+  updateProgress();
+};
+</script>
+</body>
+</html>
