@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小5年1月号（暫定版）5教科まとめ学習アプリ</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --ok: #059669;
+    --ok-bg: #d1fae5;
+    --ng: #dc2626;
+    --ng-bg: #fee2e2;
+    --soc: #d97706;
+    --jpn: #e11d48;
+    --mth: #2563eb;
+    --sci: #059669;
+    --eng: #7c3aed;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Rounded Mplus 1c", sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 90px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: #fff;
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: 0.03em;
+  }
+  .badge-ver {
+    background: #fef08a;
+    color: #854d0e;
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 18px 16px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+    border: 2px solid var(--border);
+  }
+  h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h3 {
+    font-size: 1.2rem;
+    margin: 18px 0 8px;
+    border-left: 6px solid var(--primary);
+    padding-left: 10px;
+  }
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .subj-btn {
+    border: none;
+    border-radius: 16px;
+    padding: 20px 18px;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    transition: transform 0.12s;
+  }
+  .subj-btn:active { transform: scale(0.98); }
+  .subj-btn small { display: block; font-size: 0.9rem; font-weight: normal; opacity: 0.95; margin-top: 4px; }
+  .bg-soc { background: linear-gradient(135deg, #d97706, #f59e0b); }
+  .bg-jpn { background: linear-gradient(135deg, #be123c, #f43f5e); }
+  .bg-mth { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+  .bg-sci { background: linear-gradient(135deg, #047857, #10b981); }
+  .bg-eng { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
+  .bg-all { background: linear-gradient(135deg, #334155, #475569); }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn-sub { background: #e2e8f0; color: var(--text); }
+  .btn-sub:hover { background: #cbd5e1; }
+  .btn-warn { background: #f59e0b; color: #fff; }
+  .btn-ok { background: var(--ok); color: #fff; }
+  .btn-sm { padding: 8px 14px; font-size: 0.95rem; }
+
+  .lesson-box {
+    background: #f1f5f9;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 12px 0;
+  }
+  .key-point {
+    background: #fef9c3;
+    border: 2px solid #eab308;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  .key-point strong { color: #854d0e; }
+  .expand-box {
+    background: #eff6ff;
+    border: 2px dashed #3b82f6;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  .expand-box strong { color: #1e40af; }
+
+  .q-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin: 12px 0 18px;
+  }
+  .options {
+    display: grid;
+    gap: 12px;
+  }
+  .opt-btn {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { background: #eff6ff; border-color: var(--primary); }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #065f46; }
+  .opt-btn.wrong { background: var(--ng-bg); border-color: var(--ng); color: #991b1b; }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    display: none;
+  }
+  .feedback.ok { background: var(--ok-bg); border: 2px solid var(--ok); color: #064e3b; }
+  .feedback.ng { background: var(--ng-bg); border: 2px solid var(--ng); color: #7f1d1d; }
+  .explain-detail {
+    margin-top: 8px;
+    background: rgba(255,255,255,0.85);
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 1rem;
+  }
+  .review-jump-wrap {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .nav-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 2px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 4px;
+    z-index: 100;
+  }
+  .nav-item {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+  }
+  .nav-item.active { color: var(--primary); }
+  .nav-item .ico { font-size: 1.35rem; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+  ruby rt { font-size: 0.62em; color: #64748b; }
+  table.simple {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 1rem;
+  }
+  table.simple th, table.simple td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    text-align: left;
+  }
+  table.simple th { background: #e2e8f0; }
+  .svg-wrap { text-align: center; margin: 12px 0; }
+  .tap-en {
+    color: #5b21b6;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline dotted;
+  }
+  .progress-bar {
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .progress-fill { height: 100%; background: var(--ok); width: 0%; transition: width 0.3s; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📘 <ruby>小5<rt>しょうご</rt></ruby>年1<ruby>月号<rt>がつごう</rt></ruby> 5<ruby>教科<rt>きょうか</rt></ruby>まとめアプリ</h1>
+  <span class="badge-ver">暫定版</span>
+</header>
+
+<div class="container">
+  <!-- HOME -->
+  <section id="sec-home" class="section active">
+    <div class="card">
+      <h2>🎯 きょうの<ruby>学習<rt>がくしゅう</rt></ruby>メニュー</h2>
+      <p style="margin-top:0;">学びたい<ruby>教科<rt>きょうか</rt></ruby>をえらんで、<strong>「ポイントまとめ」</strong>を読んでから<strong>「かくにんクイズ」</strong>にチャレンジしよう！まちがえても、<strong>ていねいな解説</strong>と<strong><ruby>単元<rt>たんげん</rt></ruby>のふりかえりボタン</strong>ですぐに復習できるよ。</p>
+      <div class="progress-bar"><div id="totalProgBar" class="progress-fill"></div></div>
+      <div id="totalProgText" style="font-size:0.95rem; font-weight:bold; margin-top:4px; color:var(--muted);">クリアした問題：0 / 25</div>
+    </div>
+
+    <div class="subject-grid">
+      <button class="subj-btn bg-soc" onclick="openUnit('soc')">
+        🌍 <ruby>社会<rt>しゃかい</rt></ruby>
+        <small>わたしたちのくらしと<ruby>情報<rt>じょうほう</rt></ruby>（コンビニ・ICT）</small>
+      </button>
+      <button class="subj-btn bg-jpn" onclick="openUnit('jpn')">
+        📖 <ruby>国語<rt>こくご</rt></ruby>
+        <small><ruby>今月<rt>こんげつ</rt></ruby>の<ruby>漢字<rt>かんじ</rt></ruby>・<ruby>説得力<rt>せっとくりょく</rt></ruby>のある意見文</small>
+      </button>
+      <button class="subj-btn bg-mth" onclick="openUnit('mth')">
+        📐 <ruby>算数<rt>さんすう</rt></ruby>
+        <small><ruby>平行四辺形<rt>へいこうしへんけい</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby></small>
+      </button>
+      <button class="subj-btn bg-sci" onclick="openUnit('sci')">
+        🧲 <ruby>理科<rt>りか</rt></ruby>
+        <small><ruby>電磁石<rt>でんじしゃく</rt></ruby>のはたらき</small>
+      </button>
+      <button class="subj-btn bg-eng" onclick="openUnit('eng')">
+        🔤 <ruby>英語<rt>えいご</rt></ruby>
+        <small>日本のすてきな場所・行きたい<ruby>都道府県<rt>とどうふけん</rt></ruby></small>
+      </button>
+      <button class="subj-btn bg-all" onclick="startQuiz('all')">
+        🏆 5<ruby>教科<rt>きょうか</rt></ruby>ミックスクイズ
+        <small>ぜんぶの<ruby>単元<rt>たんげん</rt></ruby>からチャレンジ！</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- UNIT REVIEW -->
+  <section id="sec-unit" class="section">
+    <div style="margin-bottom:12px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-sub btn-sm" onclick="goHome()">⬅ ホームにもどる</button>
+      <button id="unitQuizBtn" class="btn btn-warn btn-sm" onclick="startQuiz(currentUnit)">🎯 この単元のクイズへ</button>
+    </div>
+    <div id="unitContent" class="card"></div>
+    <div style="text-align:center;">
+      <button class="btn btn-ok" onclick="startQuiz(currentUnit)">✅ まとめを読んだ！クイズに挑戦する</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="sec-quiz" class="section">
+    <div class="card">
+      <div class="q-progress">
+        <span id="qSubjLabel">教科</span>
+        <span id="qNumLabel">1 / 5</span>
+      </div>
+      <div id="qText" class="q-text">問題文がここに入ります</div>
+      <div id="qExtra" style="margin-bottom:12px;"></div>
+      <div id="qOptions" class="options"></div>
+      <div id="qFeedback" class="feedback">
+        <div id="fbTitle" style="font-weight:bold; font-size:1.15rem;"></div>
+        <div id="fbExplain" class="explain-detail"></div>
+        <div class="review-jump-wrap">
+          <button id="btnJumpUnit" class="btn btn-warn btn-sm" onclick="jumpToUnitReview()">📖 この単元をふりかえる</button>
+          <button id="btnNextQ" class="btn btn-sm" onclick="nextQuestion()">つぎの問題へ ➡</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="sec-result" class="section">
+    <div class="card" style="text-align:center;">
+      <h2 style="justify-content:center;" id="resHeading">おつかれさま！</h2>
+      <div id="resScore" style="font-size:2.4rem; font-weight:bold; color:var(--primary); margin:12px 0;">4 / 5</div>
+      <p id="resMsg"></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+        <button class="btn btn-warn" onclick="retryWrong()">🔁 まちがえた問題をやりなおす</button>
+        <button class="btn" onclick="openUnit(currentUnit === 'all' ? 'soc' : currentUnit)">📖 まとめを見直す</button>
+        <button class="btn btn-sub" onclick="goHome()">🏠 ホームへ</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav-bar">
+  <button class="nav-item active" data-n="home" onclick="goHome()"><span class="ico">🏠</span>ホーム</button>
+  <button class="nav-item" data-n="soc" onclick="openUnit('soc')"><span class="ico">🌍</span>社会</button>
+  <button class="nav-item" data-n="jpn" onclick="openUnit('jpn')"><span class="ico">📖</span>国語</button>
+  <button class="nav-item" data-n="mth" onclick="openUnit('mth')"><span class="ico">📐</span>算数</button>
+  <button class="nav-item" data-n="sci" onclick="openUnit('sci')"><span class="ico">🧲</span>理科</button>
+  <button class="nav-item" data-n="eng" onclick="openUnit('eng')"><span class="ico">🔤</span>英語</button>
+</nav>
+
+<script>
+const UNITS = {
+  soc: {
+    title: "🌍 社会：わたしたちのくらしと情報（コンビニ・ICT）",
+    html: `
+      <h2>🌍 わたしたちのくらしと<ruby>情報<rt>じょうほう</rt></ruby></h2>
+      <h3>1. コンビニと<ruby>情報通信技術<rt>じょうほうつうしんぎじゅつ</rt></ruby>（ICT）</h3>
+      <div class="lesson-box">
+        コンビニでは、買い物以外にも次のことができてとても便利です。<br>
+        ・<strong>チケット取りあつかい機</strong>（映画やライブのチケット購入）<br>
+        ・<strong>ATM（現金自動預け払い機）</strong>（いろいろな銀行口座の預金の出し入れ）<br>
+        ・<strong><ruby>電子<rt>でんし</rt></ruby>マネー</strong>での支払い、<strong>ポイントカード</strong>の利用
+      </div>
+      <div class="key-point">
+        <strong>★ここが大切！</strong><br>
+        ・<strong>ICT（情報通信技術）</strong>＝コンピューターやインターネットを使って、たくさんの情報を管理したり、やり取りしたりする仕組み。<br>
+        ・<strong>電子マネー</strong>を使うと、レジでの支払い時間が<strong>短く</strong>なり、買い物が<strong>便利</strong>になった。
+      </div>
+
+      <h3>2. ポイントカードとPOSシステム</h3>
+      <div class="lesson-box">
+        ・<strong>ポイントカード</strong>：申しこみ時の「名前・住所・生年月日」などの情報と、「いつ・どこで・何を買ったか」を分析し、新しい商品の開発に役立てている。<br>
+        ・<strong>POS（ポス）システム</strong>：レジで商品の<strong>バーコード</strong>を読み取ることで、売れた商品や数などが自動的に店のコンピューターに記録される仕組み。<br>
+        ・<strong>発注用の端末</strong>：売り上げデータだけでなく、<strong>天気予報</strong>や<strong>地域の行事</strong>の予定も見て商品を注文する。
+      </div>
+
+      <h3>3. 本部・工場・配送センターのつながり</h3>
+      <div class="lesson-box">
+        各店の売り上げ情報や配送トラックの位置情報は<strong>本部</strong>に集められる。<br>
+        本部はそれをもとに、各店に仕入れや販売の<strong>アドバイス</strong>を出したり、<strong>工場や配送センターに生産・配送の指示</strong>を出したりして、<strong>むだのない注文</strong>を実現している。
+      </div>
+
+      <div class="expand-box">
+        <strong>➕ もう一歩ひろげて学ぼう（前後とのつながり）</strong><br>
+        ・<strong>【前】テレビや新聞などの情報</strong>：わたしたちはニュースやインターネットから多くの情報を受け取って生活している。<br>
+        ・<strong>【後】情報モラルと個人情報の管理</strong>：ポイントカードや電子マネーは便利だが、登録するときに「自分の情報がどのように使われるか」を確かめることが大切だよ。
+      </div>
+    `
+  },
+  jpn: {
+    title: "📖 国語：今月の漢字・説得力のある意見文",
+    html: `
+      <h2>📖 <ruby>今月<rt>こんげつ</rt></ruby>の<ruby>漢字<rt>かんじ</rt></ruby> & <ruby>説得力<rt>せっとくりょく</rt></ruby>のある意見文</h2>
+      <h3>1. 今月の漢字（9字）</h3>
+      <table class="simple">
+        <tr><th>漢字</th><th>読み・意味のポイント</th><th>用例</th></tr>
+        <tr><td style="font-size:1.3rem;font-weight:bold;">費</td><td>ヒ／つい（やす）</td><td>消費（しょうひ）者、費用</td></tr>
+        <tr><td style="font-size:1.3rem;font-weight:bold;">設</td><td>セツ／もう（ける）</td><td>窓口を設ける、設問（せつもん）</td></tr>
+        <tr><td style="font-size:1.3rem;font-weight:bold;">居</td><td>キョ／い（る）</td><td>同居（どうきょ）、居直る（いなおる）</td></tr>
+        <tr><td style="font-size:1.3rem;font-weight:bold;">績</td><td>セキ（糸へん）</td><td>業績（ぎょうせき）、功績（こうせき）</td></tr>
+        <tr><td style="font-size:1.3rem;font-weight:bold;">可</td><td>カ（よい・ゆるす）</td><td>不可能（ふかのう）、許可</td></tr>
+        <tr><td style="font-size:1.3rem;font-weight:bold;">許</td><td>キョ／ゆる（す）</td><td>運転免許（めんきょ）、許す</td></tr>
+        <tr><td style="font-size:1.3rem;font-weight:bold;">暴</td><td>ボウ・バク／あば（れる）</td><td>暴言（ぼうげん）、暴風（ぼうふう）</td></tr>
+        <tr><td style="font-size:1.3rem;font-weight:bold;">厚</td><td>コウ／あつ（い）</td><td>分厚い（ぶあつい）</td></tr>
+        <tr><td style="font-size:1.3rem;font-weight:bold;">謝</td><td>シャ／あやま（る）</td><td>謝意（しゃい）を表す、感謝</td></tr>
+      </table>
+
+      <h3>2. 説得力のある意見文の書き方（手順）</h3>
+      <div class="key-point">
+        <strong>★4つのステップ</strong><br>
+        ① 自分の意見を持つ（必要か、不要か など）<br>
+        ② 意見の<strong>理由を複数</strong>あげ、<strong>具体的な例</strong>（体験や事実）を付ける<br>
+        ③ <strong>予想される反対意見</strong>を考え、それへの<strong>対応</strong>を書く<br>
+        ④ まとめとして、もう一度自分の意見を書く
+      </div>
+      <div class="lesson-box">
+        <strong>【田中さんの意見文の構成】</strong><br>
+        ・始め（①段落）：話題として自分の意見（「必要だと思う」）<br>
+        ・中（②③段落）：理由1・2と具体的な例<br>
+        ・中（④段落）：理由3と<strong>予想される反対意見＋それへの対応</strong><br>
+        ・終わり（⑤段落）：まとめとして自分の意見
+      </div>
+      <div class="expand-box">
+        <strong>➕ もう一歩ひろげて学ぼう</strong><br>
+        「確かに〜かもしれません。<strong>しかし</strong>、…」というつなぎ言葉を使うと、反対意見を受け止めたうえで自分の意見を伝えられるので、説得力がぐんと高まるよ！
+      </div>
+    `
+  },
+  mth: {
+    title: "📐 算数：平行四辺形の面積",
+    html: `
+      <h2>📐 <ruby>平行四辺形<rt>へいこうしへんけい</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby></h2>
+      <div class="key-point">
+        <strong>★だいじな公式</strong><br>
+        <span style="font-size:1.3rem;"><strong>平行四辺形の面積 ＝ 底辺 × 高さ</strong></span><br>
+        ※<strong>底辺</strong>と<strong>高さ</strong>は、かならず<strong>垂直（直角マーク ∟）</strong>になっている！
+      </div>
+
+      <h3>1. 高さが図形の外にあるとき</h3>
+      <div class="lesson-box">
+        細長くななめに傾いた平行四辺形では、高さが図形の<strong>外</strong>に出ることがあります。その場合も、底辺を延長した直線に垂直に引いた長さを「高さ」として、<strong>底辺 × 高さ</strong>の公式で面積を求められます。
+      </div>
+
+      <h3>2. 底辺と高さが等しければ、面積も同じ！</h3>
+      <div class="lesson-box">
+        2本の平行な直線の間にある平行四辺形は、どれだけ横に傾いていても、<strong>底辺の長さが同じ</strong>で<strong>高さも同じ</strong>なら、面積はすべて<strong>等しく</strong>なります。
+      </div>
+
+      <h3>3. 面積から高さを求める（逆算）</h3>
+      <div class="lesson-box">
+        例：底辺が 5cm で、面積が 30cm² の平行四辺形の高さは？<br>
+        式：5 × □ ＝ 30　→　□ ＝ 30 ÷ 5 ＝ <strong>6cm</strong>
+      </div>
+
+      <div class="expand-box">
+        <strong>➕ もう一歩ひろげて学ぼう（前後とのつながり）</strong><br>
+        ・<strong>【前】長方形の面積</strong>：たて × 横。平行四辺形は、はみ出た三角形を切って移すと長方形になるよ。<br>
+        ・<strong>【後】三角形の面積</strong>：三角形は平行四辺形の<strong>半分</strong>！だから「底辺 × 高さ ÷ 2」で求められるよ。
+      </div>
+    `
+  },
+  sci: {
+    title: "🧲 理科：電磁石のはたらき",
+    html: `
+      <h2>🧲 <ruby>電磁石<rt>でんじしゃく</rt></ruby>のはたらき</h2>
+      <div class="key-point">
+        <strong>★電磁石の4つのポイント</strong><br>
+        ① <strong>コイル</strong>（導線を何回も巻いたもの）に<strong>鉄しん</strong>を入れて電流を流すと、鉄しんが磁石になる。これが<strong>電磁石</strong>。<br>
+        ② 電磁石は、<strong>電流が流れている間だけ</strong>磁石のはたらきをする。<br>
+        ③ 棒磁石と同じように、両端に<strong>N極</strong>と<strong>S極</strong>ができる。<br>
+        ④ かん電池の向きを変えて<strong>電流の向きを反対にする</strong>と、N極とS極も<strong>反対</strong>になる。
+      </div>
+
+      <h3>方位磁針を使った極の調べ方</h3>
+      <div class="lesson-box">
+        ・方位磁針の <strong>N極</strong> が引きつけられた → 電磁石のはしは <strong>S極</strong>！<br>
+        ・方位磁針の <strong>S極</strong> が引きつけられた → 電磁石のはしは <strong>N極</strong>！<br>
+        （※ちがう極どうしが引きつけ合うからね）
+      </div>
+
+      <div class="expand-box">
+        <strong>➕ もう一歩ひろげて学ぼう（次のステップ）</strong><br>
+        ・電磁石を<strong>もっと強くする</strong>には、①「<strong>電流を大きくする</strong>（かん電池の直列つなぎ）」、②「<strong>コイルの巻き数をふやす</strong>」の2つの方法があるよ。<br>
+        ・実験のときは、コイルが熱くなるので<strong>スイッチを入れっぱなしにしない</strong>ことが大切！
+      </div>
+    `
+  },
+  eng: {
+    title: "🔤 英語：日本のすてきな場所（行きたい都道府県）",
+    html: `
+      <h2>🔤 日本のすてきな場所（行きたい都道府県）</h2>
+      <div class="key-point">
+        <strong>★きょうのキーフレーズ（タップすると音が出るよ！）</strong><br>
+        ・<span class="tap-en" onclick="speak('Where do you want to go?')">🔊 Where do you want to go?</span><br>
+        　（あなたはどこに行きたいですか？）<br>
+        ・<span class="tap-en" onclick="speak('I want to go to Hokkaido.')">🔊 I want to go to Hokkaido.</span><br>
+        　（わたしは北海道に行きたいです。）<br>
+        ・<span class="tap-en" onclick="speak('Why do you want to go to Hokkaido?')">🔊 Why do you want to go to Hokkaido?</span><br>
+        　（なぜ北海道に行きたいのですか？）<br>
+        ・<span class="tap-en" onclick="speak('I want to eat crab.')">🔊 I want to eat crab.</span><br>
+        　（わたしはカニを食べたいです。）
+      </div>
+
+      <h3>都道府県にあるもの（12の単語）</h3>
+      <table class="simple">
+        <tr><th>英語（タップで発音）</th><th>意味</th><th>英語（タップで発音）</th><th>意味</th></tr>
+        <tr><td><span class="tap-en" onclick="speak('castle')">🔊 castle</span></td><td>城</td><td><span class="tap-en" onclick="speak('cherry blossoms')">🔊 cherry blossoms</span></td><td>サクラの花</td></tr>
+        <tr><td><span class="tap-en" onclick="speak('crab')">🔊 crab</span></td><td>カニ</td><td><span class="tap-en" onclick="speak('fireworks')">🔊 fireworks</span></td><td>花火</td></tr>
+        <tr><td><span class="tap-en" onclick="speak('festival')">🔊 festival</span></td><td>祭り</td><td><span class="tap-en" onclick="speak('Lake Biwa')">🔊 Lake Biwa</span></td><td>びわ湖</td></tr>
+        <tr><td><span class="tap-en" onclick="speak('Mt. Fuji')">🔊 Mt. Fuji</span></td><td>富士山</td><td><span class="tap-en" onclick="speak('mountains')">🔊 mountains</span></td><td>山</td></tr>
+        <tr><td><span class="tap-en" onclick="speak('sea')">🔊 sea</span></td><td>海</td><td><span class="tap-en" onclick="speak('national park')">🔊 national park</span></td><td>国立公園</td></tr>
+        <tr><td><span class="tap-en" onclick="speak('shrine')">🔊 shrine</span></td><td>神社</td><td><span class="tap-en" onclick="speak('peaches')">🔊 peaches</span></td><td>モモ</td></tr>
+      </table>
+
+      <div class="expand-box">
+        <strong>➕ もう一歩ひろげて学ぼう</strong><br>
+        ・見たいときは <strong>I want to see ~.</strong>（例：see polar bears）<br>
+        ・食べたいときは <strong>I want to eat ~.</strong>（例：eat peaches）<br>
+        ・行きたいときは <strong>I want to go to ~.</strong>（例：go to Lake Biwa）<br>
+        茨城県なら、<strong>I want to go to Ibaraki. I want to see flowers.</strong> のようにも言えるよ！
+      </div>
+    `
+  }
+};
+
+const QUESTIONS = [
+  // 社会 (5問)
+  { id:"s1", subj:"soc", q:"コンビニのレジで商品のバーコードを読み取ることで、売れた商品や数が自動的に記録されるシステムを何といいますか？", opts:["POSシステム","ATM","電子マネー","ポイントカード"], ans:0, exp:"商品のバーコードを読み取って、いつ・何が・どれだけ売れたかをコンピューターで管理する仕組みを「POS（ポス）システム」といいます。ATMは銀行の預け払い機です。" },
+  { id:"s2", subj:"soc", q:"コンビニエンスストアで、電子マネーを取り入れたことで買い物の仕方はどう変わりましたか？", opts:["支払い時間が長くなり不便になった","支払い時間が短くなり便利になった","ポイントがたまりにくくなった","チケットが買えなくなった"], ans:1, exp:"カードやスマホをタッチするだけで支払えるので、レジでの支払い時間が「短く」なり、買い物が「便利」になりました。" },
+  { id:"s3", subj:"soc", q:"コンビニの店長が商品を注文するとき、売り上げデータのほかに役立てている情報はどれですか？", opts:["お客さんのテストの点数","天気予報や地域の行事の予定","海外の小説のランキング","学校の宿題の量"], ans:1, exp:"暑い日は冷たい飲み物やアイス、地域の行事がある日はおにぎりやお弁当を増やすなど、「天気予報」や「地域の行事」の情報を生かして注文します。" },
+  { id:"s4", subj:"soc", q:"コンビニの本部を中心とする情報通信技術（ICT）の活用として、正しいものはどれですか？", opts:["各店の売り上げは本部に送らない","すべての店にまったく同じアドバイスを出す","各店の注文を集め、工場や配送センターに指示を出す","配送トラックの位置は調べない"], ans:2, exp:"本部は各店の売り上げや注文を集め、工場や配送センターに生産・配送の指示を出します。また、店ごとに売れるものがちがうので、店に合わせたアドバイスを出します。" },
+  { id:"s5", subj:"soc", q:"コンビニのバーコードを読み取ることで記録される情報はどれですか？", opts:["お客さんの年れい","お客さんの名前","いつ、何が、どれだけ売れたか","お客さんの家の住所"], ans:2, exp:"バーコードから記録されるのは「いつ、何が、どれだけ売れたか」という商品データです。年れいや名前などの個人情報は商品バーコードには入っていません。" },
+
+  // 国語 (5問)
+  { id:"j1", subj:"jpn", q:"「窓口を【設】ける」の【設】の正しい読み方はどれですか？", opts:["ついや（す）","もう（ける）","あやま（る）","ゆる（す）"], ans:1, exp:"「設」は音読みで「セツ（設問など）」、訓読みで「もう（ける）」と読みます。ついでに「費＝つい（やす）」「謝＝あやま（る）」「許＝ゆる（す）」もおぼえよう！" },
+  { id:"j2", subj:"jpn", q:"「社会の【はってん】に【こうせき】がある人だ」の【こうせき】に使う正しい漢字はどれですか？", opts:["功積","功績","工績","公席"], ans:1, exp:"「績」は糸へんで「業績（ぎょうせき）」「功績（こうせき）」に使います。「積（つむ）」とのまちがいに注意しよう。" },
+  { id:"j3", subj:"jpn", q:"説得力のある意見文を書くとき、自分の意見の理由に付け足すとよいものは何ですか？", opts:["関係のないうわさ話","具体的な例（体験や事実）","ただ「絶対に」とくり返すこと","むずかしい漢字だけを使うこと"], ans:1, exp:"理由だけでなく「具体的な例（自分の体験や事実）」を付け足すと、読む人が「なるほど！」と納得しやすくなります。" },
+  { id:"j4", subj:"jpn", q:"自分の意見にさらに説得力を持たせるために、文章の中で書いておくと効果的なものはどれですか？", opts:["予想される反対意見と、それへの対応","まったく別の話題","ただの自己紹介","結論を書かずに終わること"], ans:0, exp:"「確かに〜かもしれません。しかし〜」のように、予想される反対意見とそれへの対応をあらかじめ書いておくと、意見の説得力がぐんと高まります。" },
+  { id:"j5", subj:"jpn", q:"「【謝】」の漢字の意味や部首について、正しいものはどれですか？", opts:["部首は「ごんべん」で、おわびやお礼の意味がある","部首は「いとへん」である","部首は「がんだれ」である","「あばれる」と読む"], ans:0, exp:"「謝」の部首は「ごんべん（言）」です。もともとはあいさつをしてひきさがる意味で、あやまること（謝罪）やお礼（感謝）の両方に使います。" },
+
+  // 算数 (5問)
+  { id:"m1", subj:"mth", q:"底辺が 8cm、高さが 6cm の平行四辺形の面積は何cm²ですか？", opts:["14cm²","24cm²","48cm²","28cm²"], ans:2, exp:"平行四辺形の面積の公式は「底辺 × 高さ」です。8 × 6 ＝ 48（cm²）になります。÷2 をするのは三角形のときなので注意！" },
+  { id:"m2", subj:"mth", q:"底辺が 9cm、ななめの辺が 5cm、底辺に垂直な高さが 4cm の平行四辺形の面積は何cm²ですか？", opts:["45cm²","36cm²","20cm²","18cm²"], ans:1, exp:"面積を求めるときに使うのは、底辺と垂直（直角）な「高さ」です。ななめの辺（5cm）ではなく 4cm を使って、9 × 4 ＝ 36（cm²）と計算します。" },
+  { id:"m3", subj:"mth", q:"高さが平行四辺形の「外」にある場合、面積はどうなりますか？", opts:["公式は使えない","底辺 × 高さ で求められる","底辺 + 高さ で求められる","面積は 0 になる"], ans:1, exp:"高さが図形の外にあっても、形を変えて高さが中にある平行四辺形にできるため、同じように「底辺 × 高さ」の公式で求められます。" },
+  { id:"m4", subj:"mth", q:"面積が 30cm²、底辺が 5cm の平行四辺形の「高さ」は何cmですか？", opts:["150cm","25cm","6cm","15cm"], ans:2, exp:"「底辺 × 高さ ＝ 面積」にあてはめると、5 × □ ＝ 30。だから □ ＝ 30 ÷ 5 ＝ 6（cm）になります。" },
+  { id:"m5", subj:"mth", q:"2本の平行な直線の間に、底辺がすべて 3cm の形のちがう平行四辺形を3つかきました。3つの面積はどうなりますか？", opts:["横に長いものほど大きい","どれも等しい","いちばん細いものが小さい","計算しないとわからない"], ans:1, exp:"底辺の長さが等しく、平行な直線の間にあるので「高さ」も等しくなります。したがって、どんな形でも3つの面積はすべて等しくなります。" },
+
+  // 理科 (5問)
+  { id:"r1", subj:"sci", q:"コイルに鉄しんを入れて電流を流すと磁石になるものを何といいますか？", opts:["棒磁石","電磁石","方位磁針","豆電球"], ans:1, exp:"導線を何回も巻いた「コイル」の中に「鉄しん」を入れて電流を流したものが「電磁石」です。" },
+  { id:"r2", subj:"sci", q:"電磁石が磁石のはたらきをするのは、どんなときですか？", opts:["いつでも磁石になっている","電流が流れている間だけ","電流を止めた直後だけ","鉄しんを抜いたときだけ"], ans:1, exp:"ふつうの磁石とちがって、電磁石は「電流が流れている間だけ」鉄のクリップなどを引きつけます。電流を止めるとはなれます。" },
+  { id:"r3", subj:"sci", q:"電磁石のはしに方位磁針を近づけたら、方位磁針の【N極】が引きつけられました。電磁石のそのはしは何極ですか？", opts:["N極","S極","どちらでもない","毎回変わる"], ans:1, exp:"磁石はちがう極どうしが引きつけ合います。方位磁針の「N極」が引きつけられたということは、電磁石のはしは「S極」になっています。" },
+  { id:"r4", subj:"sci", q:"電磁石にかん電池をつなぐ向きを反対にして、流れる電流の向きを反対にすると、極はどうなりますか？", opts:["変わらない","N極とS極が反対になる","両方ともN極になる","磁石でなくなる"], ans:1, exp:"電流の向きを反対にすると、電磁石の N極 と S極 の位置も反対になります。" },
+  { id:"r5", subj:"sci", q:"電磁石の実験をするとき、気をつけることはどれですか？", opts:["ずっと電流を流しっぱなしにする","電流は実験の間だけ流す（コイルが熱くなるため）","水の中で実験する","鉄しんをプラスチックに変える"], ans:1, exp:"ずっと電流を流し続けると、コイルやかん電池が熱くなってあぶないため、電流は実験の間だけ流すようにします。" },
+
+  // 英語 (5問)
+  { id:"e1", subj:"eng", q:"「あなたはどこに行きたいですか？」と英語で聞く表現はどれですか？", opts:["Where do you want to go?","Why do you want to go?","What do you like?","How are you?"], ans:0, exp:"「どこ」は Where、「行きたい」は want to go です。「Why〜？」は「なぜ〜？」と理由を聞くときに使います。" },
+  { id:"e2", subj:"eng", q:"「なぜ北海道に行きたいのですか？」と聞かれたときの答えとして合うものはどれですか？", opts:["I want to go to Hokkaido.","I want to eat crab.","Good choice!","Hokkaido is big."], ans:1, exp:"Why（なぜ）で理由を聞かれたら、「I want to 〜.（わたしは〜したいです）」で理由を答えます。eat crab は「カニを食べる」です。" },
+  { id:"e3", subj:"eng", q:"英語の「cherry blossoms」の意味はどれですか？", opts:["花火","祭り","サクラの花","国立公園"], ans:2, exp:"cherry blossoms は「サクラの花」です。花火＝fireworks、祭り＝festival、国立公園＝national park です。" },
+  { id:"e4", subj:"eng", q:"英語の「shrine」の意味はどれですか？", opts:["城","神社","山","モモ"], ans:1, exp:"shrine は「神社」です。城＝castle、山＝mountains、モモ＝peaches です。" },
+  { id:"e5", subj:"eng", q:"「びわ湖に行きたいです。」を英語にするとどれですか？", opts:["I want to go to Lake Biwa.","I want to eat Lake Biwa.","I want to go to Mt. Fuji.","Where is Lake Biwa?"], ans:0, exp:"「〜に行きたいです」は I want to go to 〜.。「びわ湖」は Lake Biwa です。" }
+];
+
+const SUBJ_NAMES = { soc:"社会", jpn:"国語", mth:"算数", sci:"理科", eng:"英語", all:"5教科ミックス" };
+const STORE_KEY = "g5_jan_app_v1";
+let solvedMap = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+let currentUnit = "soc";
+let quizList = [];
+let wrongList = [];
+let qIdx = 0;
+let qScore = 0;
+
+function saveSolved() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(solvedMap));
+  updateHomeProgress();
+}
+function updateHomeProgress() {
+  const done = Object.values(solvedMap).filter(Boolean).length;
+  document.getElementById("totalProgText").textContent = `クリアした問題：${done} / ${QUESTIONS.length}`;
+  document.getElementById("totalProgBar").style.width = `${(done / QUESTIONS.length) * 100}%`;
+}
+function setNavActive(name) {
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.n === name));
+}
+function showSection(id) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+function goHome() {
+  showSection("sec-home");
+  setNavActive("home");
+  updateHomeProgress();
+}
+function openUnit(subj) {
+  currentUnit = subj;
+  document.getElementById("unitContent").innerHTML = UNITS[subj].html;
+  showSection("sec-unit");
+  setNavActive(subj);
+}
+function startQuiz(subj, customList) {
+  currentUnit = subj;
+  if (customList) {
+    quizList = [...customList];
+  } else {
+    quizList = subj === "all" ? [...QUESTIONS].sort(() => Math.random() - 0.5) : QUESTIONS.filter(x => x.subj === subj);
+  }
+  wrongList = [];
+  qIdx = 0;
+  qScore = 0;
+  showSection("sec-quiz");
+  setNavActive(subj === "all" ? "home" : subj);
+  renderQuestion();
+}
+function renderQuestion() {
+  const item = quizList[qIdx];
+  document.getElementById("qSubjLabel").textContent = `${SUBJ_NAMES[item.subj]}クイズ`;
+  document.getElementById("qNumLabel").textContent = `${qIdx + 1} / ${quizList.length}`;
+  document.getElementById("qText").textContent = item.q;
+  document.getElementById("qFeedback").style.display = "none";
+  document.getElementById("qExtra").innerHTML = item.subj === "eng"
+    ? `<button class="btn btn-sub btn-sm" onclick="speak('${item.opts[item.ans].replace(/'/g,"\'")}')">🔊 答えの英語をきいてみる</button>`
+    : "";
+
+  const optsWrap = document.getElementById("qOptions");
+  optsWrap.innerHTML = "";
+  item.opts.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = `${i + 1}. ${opt}`;
+    btn.onclick = () => checkAnswer(btn, i, item);
+    optsWrap.appendChild(btn);
+  });
+}
+function checkAnswer(btn, chosen, item) {
+  document.querySelectorAll(".opt-btn").forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.ans) b.classList.add("correct");
+  });
+  const fb = document.getElementById("qFeedback");
+  const title = document.getElementById("fbTitle");
+  const exp = document.getElementById("fbExplain");
+  fb.style.display = "block";
+  document.getElementById("btnJumpUnit").dataset.target = item.subj;
+
+  if (chosen === item.ans) {
+    qScore++;
+    solvedMap[item.id] = true;
+    saveSolved();
+    fb.className = "feedback ok";
+    title.textContent = "⭕ せいかい！すごい！";
+    exp.textContent = item.exp;
+  } else {
+    btn.classList.add("wrong");
+    wrongList.push(item);
+    fb.className = "feedback ng";
+    title.textContent = `❌ おしい！ せいかいは「${item.opts[item.ans]}」だよ`;
+    exp.textContent = `【ていねい解説】 ${item.exp}`;
+  }
+}
+function jumpToUnitReview() {
+  const target = document.getElementById("btnJumpUnit").dataset.target || "soc";
+  openUnit(target);
+}
+function nextQuestion() {
+  qIdx++;
+  if (qIdx >= quizList.length) {
+    showSection("sec-result");
+    document.getElementById("resScore").textContent = `${qScore} / ${quizList.length}`;
+    document.getElementById("resHeading").textContent = qScore === quizList.length ? "🎉 パーフェクト！かんぺき！" : "おつかれさま！よくがんばったね！";
+    document.getElementById("resMsg").textContent = wrongList.length > 0
+      ? `まちがえた ${wrongList.length} 問をやりなおすと、もっとばっちりおぼえられるよ！`
+      : "全問せいかい！ほかの教科にもチャレンジしてみよう！";
+  } else {
+    renderQuestion();
+  }
+}
+function retryWrong() {
+  if (wrongList.length === 0) {
+    startQuiz(currentUnit);
+  } else {
+    startQuiz(currentUnit, wrongList);
+  }
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+
+updateHomeProgress();
+</script>
+</body>
+</html>
